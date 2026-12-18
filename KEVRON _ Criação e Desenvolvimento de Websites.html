@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>KEVRON | Criação e Desenvolvimento de Websites</title>
+<meta name="claude:search" content="Site institucional da KEVRON, empresa de criação de websites profissionais para empresas, comércios e negócios de diferentes segmentos. Página única escura e premium com hero animado, soluções, processo, diferenciais e botão de contato por WhatsApp. Parecido com um site de agência digital em preto e cinza metálico.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="KEVRON desenvolve websites profissionais para empresas, comércios e negócios de todos os tipos, fortalecendo marcas e conectando-as ao mundo digital.">
+<meta name="theme-color" content="#080808">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080808;--bg2:#101010;--gr:#181818;--metal:#A5A5A5;--fg:#F5F5F5;--mute:#7a7a7a;--line:rgba(255,255,255,.09);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;letter-spacing:-.03em;line-height:1.08}
+.mono{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--metal)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+section{padding:110px 0;position:relative}
+h2{font-size:clamp(1.9rem,5vw,3.2rem);font-weight:600;max-width:760px;margin-top:14px}
+.metal{background:linear-gradient(180deg,#fff,#8c8c8c);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+header.s{background:rgba(8,8,8,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:700;letter-spacing:.28em;font-size:1.05rem}
+nav ul{display:flex;gap:30px;list-style:none;padding:0}
+nav a.l{font-size:.88rem;color:var(--metal);transition:color .3s;position:relative}
+nav a.l::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:var(--fg);transition:width .3s}
+nav a.l:hover{color:var(--fg)}nav a.l:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:999px;font:500 .92rem 'Space Grotesk',sans-serif;border:1px solid var(--line);transition:transform .3s,background .3s,border-color .3s,box-shadow .3s;cursor:pointer}
+.btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.35)}
+.btn:active{transform:scale(.97)}
+.btn.p{background:linear-gradient(180deg,#fafafa,#bdbdbd);color:#080808;border-color:transparent}
+.btn.p:hover{box-shadow:0 8px 40px rgba(255,255,255,.18)}
+.btn.g{background:rgba(255,255,255,.03)}
+.mcta{display:none}
+.burger{display:none;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:50%;width:44px;height:44px;cursor:pointer;position:relative;transition:background .3s,border-color .3s}
+.burger:hover,.burger[aria-expanded=true]{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.08)}
+.burger i{position:absolute;left:10px;width:22px;height:1.5px;background:var(--fg);transition:transform .35s,top .35s,opacity .3s}
+.burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:27px}
+.burger[aria-expanded=true] i:nth-child(1){top:21px;transform:rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){top:21px;transform:rotate(-45deg)}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:130px 0 80px;overflow:hidden}
+.hbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hbg canvas{position:absolute;inset:0;width:100%;height:100%}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);background:radial-gradient(closest-side,rgba(255,255,255,.16),transparent 70%);animation:drift 18s ease-in-out infinite alternate}
+.o1{width:55vw;height:55vw;max-width:720px;max-height:720px;top:-18%;right:-12%}
+.o2{width:40vw;height:40vw;max-width:520px;max-height:520px;bottom:-20%;left:-10%;opacity:.6;animation-duration:24s;animation-delay:-8s}
+.floor{position:absolute;left:-50%;right:-50%;bottom:-10%;height:55%;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:60px 60px;transform:perspective(500px) rotateX(62deg);transform-origin:bottom;animation:flow 6s linear infinite;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
+.beam{position:absolute;top:-10%;left:30%;width:1px;height:120%;background:linear-gradient(transparent,rgba(255,255,255,.35),transparent);transform:rotate(18deg);animation:beam 9s ease-in-out infinite}
+.beam.b2{left:62%;animation-delay:-4s}
+.hbg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,var(--bg) 100%)}
+@keyframes drift{to{transform:translate(-6vw,5vh) scale(1.15)}}
+@keyframes flow{to{background-position:0 60px}}
+@keyframes beam{0%,100%{opacity:0}50%{opacity:1}}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;position:relative}
+.hero h1{font-size:clamp(2.5rem,7vw,5.2rem);font-weight:700;margin:20px 0 24px}
+.hero p.d{color:var(--metal);max-width:520px;font-size:1.08rem}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.scene{position:relative;width:100%;aspect-ratio:1/1.02;perspective:1300px;display:grid;place-items:center}
+.stage{position:relative;width:88%;aspect-ratio:1.05;transform-style:preserve-3d;transform:rotateX(var(--rx,14deg)) rotateY(var(--ry,-22deg));transition:transform .5s ease-out;animation:bob 8s ease-in-out infinite}
+.win{position:absolute;inset:0;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(160deg,rgba(34,34,34,.94),rgba(14,14,14,.94));box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12);overflow:hidden}
+.w3{transform:translateZ(-130px) translate(12%,-9%) scale(.92);opacity:.5}
+.w2{transform:translateZ(-65px) translate(6%,-4.5%) scale(.96);opacity:.78}
+.w1::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.1),transparent);animation:sweep 6s ease-in-out infinite}
+.bar{display:flex;gap:6px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.bar i{width:8px;height:8px;border-radius:50%;background:#3d3d3d}
+.bar u{flex:1;height:16px;border-radius:8px;background:rgba(255,255,255,.06);margin-left:10px}
+.bd{padding:18px;display:grid;gap:12px}
+.bd>span{display:block;height:10px;border-radius:6px;background:rgba(255,255,255,.08)}
+.bd .hb{height:96px;border-radius:10px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.03))}
+.bd .t1{width:68%;height:16px;background:rgba(255,255,255,.3)}.bd .t2{width:90%}.bd .t3{width:56%}
+.bd .pill{width:34%;height:26px;border-radius:99px;background:linear-gradient(#fafafa,#b5b5b5)}
+.bd .row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bd .row span{height:56px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.chip{position:absolute;transform:translateZ(110px);padding:8px 16px;border:1px solid rgba(255,255,255,.22);border-radius:99px;background:rgba(10,10,10,.85);box-shadow:0 14px 30px rgba(0,0,0,.5);animation:chip 6s ease-in-out infinite}
+.c1{top:6%;left:-6%}.c2{bottom:20%;right:-8%;animation-delay:-2s}.c3{bottom:-3%;left:12%;animation-delay:-4s}
+@keyframes bob{50%{transform:rotateX(var(--rx,14deg)) rotateY(var(--ry,-22deg)) translateY(-14px)}}
+@keyframes sweep{60%,100%{left:130%}}
+@keyframes chip{50%{translate:0 -10px}}
+.cube{width:34%;aspect-ratio:1;position:relative;transform-style:preserve-3d;animation:spin 22s linear infinite}
+.cube b{position:absolute;inset:0;border:1px solid rgba(255,255,255,.4);background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.01))}
+.cube b:nth-child(1){transform:translateZ(var(--z))}.cube b:nth-child(2){transform:rotateY(180deg) translateZ(var(--z))}
+.cube b:nth-child(3){transform:rotateY(90deg) translateZ(var(--z))}.cube b:nth-child(4){transform:rotateY(-90deg) translateZ(var(--z))}
+.cube b:nth-child(5){transform:rotateX(90deg) translateZ(var(--z))}.cube b:nth-child(6){transform:rotateX(-90deg) translateZ(var(--z))}
+.cube{--z:min(8.5vw,70px)}
+.ring{position:absolute;inset:8%;border-radius:50%;border:1px solid var(--line);transform:rotateX(68deg);animation:spin2 30s linear infinite}
+.ring.b{inset:-2%;animation-duration:44s;animation-direction:reverse;border-color:rgba(255,255,255,.14)}
+.ring.c{inset:22%;border-color:rgba(255,255,255,.25);animation-duration:18s}
+.ring::after{content:"";position:absolute;top:-3px;left:50%;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 14px #fff}
+@keyframes spin{to{transform:rotateX(-20deg) rotateY(360deg)}}
+@keyframes spin2{to{transform:rotateX(68deg) rotateZ(360deg)}}
+.scroll{position:absolute;bottom:26px;left:22px;display:flex;align-items:center;gap:12px}
+.scroll i{width:1px;height:38px;background:linear-gradient(var(--metal),transparent);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25;transform:scaleY(.6)}}
+/* cards */
+.grid{display:grid;gap:18px;margin-top:56px}
+.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:linear-gradient(160deg,var(--gr),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:30px;position:relative;overflow:hidden;transition:transform .45s,border-color .45s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),rgba(255,255,255,.09),transparent 70%);opacity:0;transition:opacity .4s}
+.card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.22)}.card:hover::before{opacity:1}
+.card h3{font-size:1.25rem;margin:22px 0 10px;font-weight:600}
+.card p{color:var(--metal);font-size:.95rem}
+.card svg{width:34px;height:34px;stroke:var(--fg);fill:none;stroke-width:1.2}
+.card .n{position:absolute;top:26px;right:28px;color:var(--mute)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.about p.t{color:var(--metal);font-size:1.08rem}
+/* process */
+.steps{position:relative;margin-top:60px;padding-left:46px}
+.line{position:absolute;left:11px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.line i{display:block;width:100%;height:0;background:linear-gradient(#fff,#888);box-shadow:0 0 12px rgba(255,255,255,.6)}
+.step{position:relative;padding-bottom:54px}.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:-41px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--mute);transition:.4s}
+.step.on::before{background:#fff;border-color:#fff;box-shadow:0 0 16px #fff}
+.step h3{font-size:1.5rem;font-weight:600;margin:6px 0}
+.step p{color:var(--metal);max-width:520px}
+/* diff */
+.diff{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:56px;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.diff div{padding:30px;border:1px solid var(--line);margin:-.5px;display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,255,.012);transition:background .4s}
+.diff div:hover{background:rgba(255,255,255,.045)}
+.diff span{color:var(--mute)}.diff p{font:500 1.08rem 'Space Grotesk',sans-serif}
+/* contact */
+.contact{text-align:center;overflow:hidden}
+.contact::before{content:"";position:absolute;left:50%;top:50%;width:90vw;max-width:900px;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,255,255,.08),transparent);pointer-events:none}
+.contact h2{margin-inline:auto}.contact p.d{color:var(--metal);max-width:540px;margin:22px auto 40px}
+.btn.xl{padding:20px 38px;font-size:1rem;letter-spacing:.06em}
+.info{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 34px;margin-top:38px}
+footer{border-top:1px solid var(--line);padding:56px 0 40px}
+.fg{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap}
+footer p{color:var(--metal);font-size:.92rem;max-width:340px;margin-top:14px}
+footer ul{list-style:none;padding:0;display:flex;gap:22px;flex-wrap:wrap}
+footer ul a{color:var(--metal);font-size:.9rem}footer ul a:hover{color:#fff}
+.copy{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);color:var(--mute);font-size:.82rem}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s;transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none;filter:none}
+.load .rv.h{animation:none}
+@media(max-width:900px){
+ nav ul,.nav>.btn{display:none}.burger{display:block}
+ body.mo header,body.mo header.s{background:#080808;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:var(--line)}
+ nav.open ul{display:flex;position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 60% at 50% 0%,#1c1c1c,#080808 70%);flex-direction:column;justify-content:center;align-items:stretch;gap:0;padding:90px 28px 40px}
+ nav.open ul li{border-bottom:1px solid var(--line);opacity:0;transform:translateY(14px);animation:mi .55s cubic-bezier(.2,.7,.2,1) forwards}
+ nav.open ul li:nth-child(2){animation-delay:.05s}nav.open ul li:nth-child(3){animation-delay:.1s}nav.open ul li:nth-child(4){animation-delay:.15s}nav.open ul li:nth-child(5){animation-delay:.2s}nav.open ul li:nth-child(6){animation-delay:.28s}
+ nav.open .mcta{display:block;border:0;margin-top:34px}nav.open .mcta .btn{width:100%;justify-content:center;font-size:1rem;padding:16px}
+ @keyframes mi{to{opacity:1;transform:none}}
+ nav.open ul a.l{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font:600 1.7rem 'Space Grotesk',sans-serif;color:var(--fg)}
+ nav.open ul a.l::after{content:"→";position:static;width:auto;height:auto;background:none;color:var(--mute);font-weight:400}
+ nav.open+.burger{position:relative;z-index:60}
+ .hero .wrap,.about{grid-template-columns:1fr}.scene{max-width:440px;margin:10px auto 0;aspect-ratio:1/.92}.c1{left:0}.c2{right:0}
+ .g3,.g4{grid-template-columns:1fr 1fr}.diff{grid-template-columns:1fr}
+ section{padding:80px 0}
+ .scroll{display:none}
+}
+@media(max-width:560px){.g3,.g4{grid-template-columns:1fr}.btn{width:100%;justify-content:center}.cta{flex-direction:column}.contact .btn.xl{padding:18px 20px;font-size:.88rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap nav">
+ <a href="#inicio" class="logo" aria-label="KEVRON, início">KEVRON</a>
+ <div style="display:flex;align-items:center;gap:6px">
+ <nav id="nav" aria-label="Principal"><ul>
+  <li><a class="l" href="#inicio">Início</a></li><li><a class="l" href="#sobre">Sobre</a></li><li><a class="l" href="#solucoes">Soluções</a></li><li><a class="l" href="#processo">Processo</a></li><li><a class="l" href="#contato">Contato</a></li><li class="mcta"><a class="btn p" href="#contato">Solicitar orçamento</a></li>
+ </ul></nav>
+ <button class="burger" id="bg" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
+ </div>
+ <a class="btn g wa" href="#contato" style="padding:10px 20px">Solicitar orçamento</a>
+</div></header>
+
+<main>
+<section class="hero" id="inicio"><div class="hbg" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="floor"></div><div class="beam"></div><div class="beam b2"></div><canvas id="net"></canvas></div><div class="wrap">
+ <div>
+  <p class="mono rv" style="--d:.1s">Digital Solutions / KEVRON</p>
+  <h1 class="rv" style="--d:.25s">Transformamos ideias em <span class="metal">experiências digitais.</span></h1>
+  <p class="d rv" style="--d:.4s">Desenvolvemos websites profissionais que fortalecem marcas, valorizam negócios e conectam empresas, comércios e negócios de todos os tipos ao mundo digital.</p>
+  <div class="cta rv" style="--d:.55s"><a class="btn p" href="#solucoes">Conheça nossas soluções</a><a class="btn g wa" href="#contato">Fale com a KEVRON</a></div>
+ </div>
+ <div class="scene rv" style="--d:.5s" aria-hidden="true"><div class="ring b"></div><div class="ring"></div><div class="stage"><div class="win w3"><div class="bar"><i></i><i></i><i></i><u></u></div></div><div class="win w2"><div class="bar"><i></i><i></i><i></i><u></u></div></div><div class="win w1"><div class="bar"><i></i><i></i><i></i><u></u></div><div class="bd"><span class="hb"></span><span class="t1"></span><span class="t2"></span><span class="t3"></span><span class="pill"></span><div class="row"><span></span><span></span><span></span></div></div></div><span class="chip mono c1">Design</span><span class="chip mono c2">Mobile</span><span class="chip mono c3">Código</span></div></div>
+ <div class="scroll mono"><i></i>Role</div>
+</div></section>
+
+<section id="sobre"><div class="wrap">
+ <div class="about">
+  <div><p class="mono rv">01 / Sobre</p><h2 class="rv">Mais do que presença digital. Uma nova forma de apresentar seu negócio.</h2></div>
+  <p class="t rv" style="--d:.15s">A KEVRON nasceu com o propósito de transformar a maneira como empresas e negócios de todos os tipos se apresentam no ambiente digital. Desenvolvemos soluções que unem estratégia, design e tecnologia para criar experiências digitais profissionais, funcionais e alinhadas à identidade de cada negócio.</p>
+ </div>
+ <div class="grid g3">
+  <article class="card rv"><span class="mono n">01</span><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.5"/></svg><h3>Estratégia</h3><p>Cada projeto começa com a compreensão das necessidades e objetivos do negócio.</p></article>
+  <article class="card rv" style="--d:.1s"><span class="mono n">02</span><svg viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="22" rx="2"/><path d="M4 12h24M12 12v15"/></svg><h3>Design</h3><p>Interfaces modernas, cuidadosamente desenvolvidas para transmitir profissionalismo e identidade.</p></article>
+  <article class="card rv" style="--d:.2s"><span class="mono n">03</span><svg viewBox="0 0 32 32"><path d="M11 9l-7 7 7 7M21 9l7 7-7 7M18 6l-4 20"/></svg><h3>Tecnologia</h3><p>Soluções funcionais, responsivas e preparadas para oferecer uma excelente experiência.</p></article>
+ </div>
+</div></section>
+
+<section id="solucoes" style="background:var(--bg2)"><div class="wrap">
+ <p class="mono rv">02 / Soluções</p>
+ <h2 class="rv">Soluções digitais para negócios que querem evoluir.</h2>
+ <div class="grid g4">
+  <article class="card rv"><svg viewBox="0 0 32 32"><path d="M5 27V8l11-4 11 4v19M5 27h22M12 27v-7h8v7M12 12h2M18 12h2"/></svg><h3>Websites Institucionais</h3><p>Sites profissionais para apresentar empresas, serviços, diferenciais e informações comerciais.</p></article>
+  <article class="card rv" style="--d:.08s"><svg viewBox="0 0 32 32"><rect x="6" y="3" width="20" height="26" rx="2"/><path d="M10 9h12M10 14h12M10 22h6"/></svg><h3>Landing Pages</h3><p>Páginas estratégicas desenvolvidas para apresentar ofertas, serviços e gerar contatos.</p></article>
+  <article class="card rv" style="--d:.16s"><svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="17" rx="2"/><path d="M11 27h10M16 23v4"/></svg><h3>Websites Comerciais</h3><p>Experiências digitais para empresas e negócios que desejam fortalecer sua apresentação e facilitar o contato com clientes.</p></article>
+  <article class="card rv" style="--d:.24s"><svg viewBox="0 0 32 32"><path d="M4 9h13M21 9h7M4 23h5M13 23h15"/><circle cx="19" cy="9" r="2.5"/><circle cx="11" cy="23" r="2.5"/></svg><h3>Desenvolvimento Personalizado</h3><p>Projetos digitais desenvolvidos conforme as necessidades e objetivos de cada negócio.</p></article>
+ </div>
+</div></section>
+
+<section id="processo"><div class="wrap">
+ <p class="mono rv">03 / Processo</p>
+ <h2 class="rv">Do planejamento à presença digital.</h2>
+ <div class="steps" id="steps"><div class="line"><i id="prog"></i></div>
+  <div class="step rv"><span class="mono">01</span><h3>Entendimento</h3><p>Conhecemos o negócio, seus objetivos e suas necessidades.</p></div>
+  <div class="step rv"><span class="mono">02</span><h3>Planejamento</h3><p>Definimos a estrutura, a experiência e a direção visual do projeto.</p></div>
+  <div class="step rv"><span class="mono">03</span><h3>Desenvolvimento</h3><p>Transformamos o planejamento em uma solução digital funcional.</p></div>
+  <div class="step rv"><span class="mono">04</span><h3>Entrega</h3><p>Apresentamos o projeto finalizado e preparado para utilização.</p></div>
+ </div>
+</div></section>
+
+<section id="diferenciais" style="background:var(--bg2)"><div class="wrap">
+ <p class="mono rv">04 / Diferenciais</p>
+ <h2 class="rv">Cada detalhe importa.</h2>
+ <div class="diff rv">
+  <div><span class="mono">01</span><p>Design profissional e exclusivo.</p></div>
+  <div><span class="mono">02</span><p>Experiência adaptada para dispositivos móveis.</p></div>
+  <div><span class="mono">03</span><p>Navegação intuitiva.</p></div>
+  <div><span class="mono">04</span><p>Desenvolvimento personalizado.</p></div>
+  <div><span class="mono">05</span><p>Atenção aos detalhes.</p></div>
+  <div><span class="mono">06</span><p>Foco na apresentação profissional de cada negócio.</p></div>
+ </div>
+</div></section>
+
+<section id="contato" class="contact"><div class="wrap" style="position:relative">
+ <p class="mono rv">05 / Contato</p>
+ <h2 class="rv">Seu próximo projeto começa aqui.</h2>
+ <p class="d rv">Conte-nos sobre seu negócio e descubra como a KEVRON pode transformar sua presença digital.</p>
+ <a class="btn p xl wa rv" id="main-wa" href="#contato" target="_blank" rel="noopener">INICIAR CONVERSA NO WHATSAPP</a>
+ <div class="info mono rv"><span>Atendimento pelo WhatsApp</span><span>Desenvolvimento de projetos sob consulta</span></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="fg">
+  <div><span class="logo">KEVRON</span><p>KEVRON — Soluções digitais desenvolvidas para transformar ideias em experiências.</p></div>
+  <ul><li><a href="#inicio">Início</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#solucoes">Soluções</a></li><li><a href="#processo">Processo</a></li><li><a href="#contato">Contato</a></li></ul>
+  <a class="btn g wa" href="#contato" target="_blank" rel="noopener">WhatsApp</a>
+ </div>
+ <p class="copy" style="max-width:none">© 2026 KEVRON. Todos os direitos reservados.</p>
+</div></footer>
+
+<script>
+/* CONFIGURAÇÃO: troque pelo número comercial em formato internacional, só dígitos (ex.: 5517999999999) */
+const WHATSAPP_NUMBER = "55DDDNUMERO";
+const MSG = "Olá! Conheci a KEVRON pelo website e gostaria de saber mais sobre os serviços e possibilidades de desenvolvimento de um projeto.";
+const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(MSG);
+document.querySelectorAll(".wa").forEach(a=>{
+  if(a.closest("header")||a.closest(".cta")){return} /* topo leva à seção de contato */
+  a.href=url;a.target="_blank";a.rel="noopener";
+});
+document.getElementById("main-wa").href=url;
+document.querySelectorAll("header .wa,.cta .wa").forEach(a=>a.setAttribute("href","#contato"));
+
+const hd=document.getElementById("hd"),nav=document.getElementById("nav"),bg=document.getElementById("bg");
+const prog=document.getElementById("prog"),steps=[...document.querySelectorAll(".step")],box=document.getElementById("steps");
+function onScroll(){
+  hd.classList.toggle("s",scrollY>30);
+  const r=box.getBoundingClientRect(),h=innerHeight;
+  const p=Math.min(1,Math.max(0,(h*.6-r.top)/r.height));
+  prog.style.height=(p*100)+"%";
+  steps.forEach(s=>{const t=s.getBoundingClientRect().top;s.classList.toggle("on",t<h*.6)});
+}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+function close(){nav.classList.remove("open");document.body.classList.remove("mo");bg.setAttribute("aria-expanded","false");document.body.style.overflow=""}
+bg.addEventListener("click",()=>{const o=nav.classList.toggle("open");document.body.classList.toggle("mo",o);bg.setAttribute("aria-expanded",o);document.body.style.overflow=o?"hidden":""});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));
+addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+(function(){const c=document.getElementById("net");if(!c)return;const x=c.getContext("2d"),hero=c.parentElement.parentElement;let W,H,P=[],run=true,m={x:-999,y:-999};
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);const n=W<700?34:72;P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.2+.4}))}
+function draw(){x.clearRect(0,0,W,H);const L=W<700?110:150;
+for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;const dx=p.x-m.x,dy=p.y-m.y,dd=Math.hypot(dx,dy);if(dd<120&&dd>0){p.x+=dx/dd*.6;p.y+=dy/dd*.6}}
+for(let i=0;i<P.length;i++){const a=P[i];x.fillStyle="rgba(255,255,255,.55)";x.beginPath();x.arc(a.x,a.y,a.r,0,6.283);x.fill();
+for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<L){x.strokeStyle="rgba(255,255,255,"+(.16*(1-d/L))+")";x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}}}
+function loop(){if(run&&!rm)draw();requestAnimationFrame(loop)}
+size();draw();addEventListener("resize",size);
+hero.addEventListener("pointermove",e=>{const b=hero.getBoundingClientRect();m.x=e.clientX-b.left;m.y=e.clientY-b.top});
+hero.addEventListener("pointerleave",()=>{m.x=m.y=-999});
+new IntersectionObserver(e=>{run=e[0].isIntersecting}).observe(hero);
+if(!rm)loop()})();
+(function(){const s=document.querySelector(".stage"),h=document.getElementById("inicio");if(!s||matchMedia("(prefers-reduced-motion:reduce)").matches)return;h.addEventListener("pointermove",e=>{const b=h.getBoundingClientRect(),px=(e.clientX-b.left)/b.width-.5,py=(e.clientY-b.top)/b.height-.5;s.style.setProperty("--ry",(-22+px*14)+"deg");s.style.setProperty("--rx",(14-py*10)+"deg")})})();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+document.querySelectorAll(".card").forEach(c=>c.addEventListener("pointermove",e=>{const b=c.getBoundingClientRect();c.style.setProperty("--x",(e.clientX-b.left)+"px");c.style.setProperty("--y",(e.clientY-b.top)+"px")}));
+</script>
+</body>
+</html>
